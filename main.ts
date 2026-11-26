@@ -1,8 +1,22 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const line = "DO NOT UNPLUG ANYTHING. THE GHOST IS OUR ONLY BACKUP.";
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+// The sign, in full:
+//
+//   DO NOT UNPLUG ANYTHING. THE GHOST IS OUR ONLY BACKUP.
+//
+// Why it is funny: it is written in the exact phrasing of a real
+// "DO NOT UNPLUG" server-room sign, but the threat it protects is
+// the haunting itself. The ghost literally is the backup
+// infrastructure — deadpan collision of IT life and the supernatural.
+// Nobody has ever planned a disaster-recovery strategy around a
+// ghost before, and nobody in this server room has a better idea.
 
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), line, "utf8");
+const SIGN_LINE =
+  "DO NOT UNPLUG ANYTHING. THE GHOST IS OUR ONLY BACKUP.";
+
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const outputPath = join(outputDir, "entry.txt");
+
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(outputPath, SIGN_LINE, "utf8");
