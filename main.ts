@@ -12,6 +12,10 @@ import { join } from "node:path";
 // Nobody has ever planned a disaster-recovery strategy around a
 // ghost before, and nobody in this server room has a better idea.
 
+// Deterministic by construction: no randomness, no clock, no network,
+// and no environment reads beyond MAKEFUN_OUTPUT_DIR, so repeated
+// runs produce byte-identical output.
+
 const SIGN_LINE =
   "DO NOT UNPLUG ANYTHING. THE GHOST IS OUR ONLY BACKUP.";
 
